@@ -43,11 +43,7 @@ class InfoWrapper(info: P2PInfo) {
             append(I18n.format("item.advanced_memory_card.selected"))
             append(" ")
             if (frequency != 0L) {
-                val hex: String = buildString {
-                    append((frequency shr 32).toUInt().toString(16).uppercase())
-                    append(frequency.toUInt().toString(16).uppercase())
-                }.format4()
-                append(hex)
+                append(frequency.toULong().toString(16).uppercase().format4())
             } else {
                 append(I18n.format("gui.advanced_memory_card.desc.not_set"))
             }
