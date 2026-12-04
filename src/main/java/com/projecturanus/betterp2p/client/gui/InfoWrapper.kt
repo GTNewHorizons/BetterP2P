@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalStdlibApi::class)
+
 package com.projecturanus.betterp2p.client.gui
 
 import com.projecturanus.betterp2p.BetterP2P
@@ -9,6 +11,11 @@ import cpw.mods.fml.relauncher.SideOnly
 import net.minecraft.client.gui.GuiButton
 import net.minecraft.client.resources.I18n
 import net.minecraft.util.IIcon
+
+private val frequencyHexFormat = HexFormat {
+    upperCase = true
+    number.removeLeadingZeros = true
+}
 
 @SideOnly(Side.CLIENT)
 class InfoWrapper(info: P2PInfo) {
@@ -43,7 +50,7 @@ class InfoWrapper(info: P2PInfo) {
             append(I18n.format("item.advanced_memory_card.selected"))
             append(" ")
             if (frequency != 0L) {
-                append(frequency.toULong().toString(16).uppercase().format4())
+                append(frequency.toHexString(frequencyHexFormat).format4())
             } else {
                 append(I18n.format("gui.advanced_memory_card.desc.not_set"))
             }
